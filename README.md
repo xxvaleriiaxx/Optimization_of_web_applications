@@ -20,7 +20,7 @@
 
 ## Учебная практика УП.09.02 — Оптимизация веб-приложений
 
-Проект: [ПрофиЛизинг](https://profleasing.great-site.net/) · [Исходный код на GitHub](https://github.com/xxvaleriiaxx/profileasing).
+Проект: [ПрофиЛизинг](https://profleasing.great-site.net/).
 
 | № | Тема | PDF |
 |---:|---|---|
