@@ -20,6 +20,8 @@
 
 ## Учебная практика УП.09.02 — Оптимизация веб-приложений
 
+Доработанная версия сайта для практики: [profleasing-up](https://github.com/xxvaleriiaxx/profleasing-up).
+
 | № | Тема | PDF |
 |---:|---|---|
 | 1 | Аудит доступности сайта | [PDF](practices/UP/pr1-dostupnost.pdf) |
