@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /assets/private/
+Sitemap: https://xxvaleriiaxx.github.io/Optimization_of_web_applications/sitemap.xml
