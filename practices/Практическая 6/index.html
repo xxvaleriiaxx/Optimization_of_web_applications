@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Short Polling</title>
+  <style>
+    body { font: 16px/1.5 Arial, sans-serif; max-width: 640px; margin: 40px auto; }
+    #status { color: #555; }
+    button { padding: 6px 12px; }
+  </style>
+</head>
+<body>
+  <h1>Уведомления</h1>
+  <p id="status">Ожидание</p>
+  <ul id="events"></ul>
+  <p>Запросов: <span id="counter">0</span></p>
+  <button id="toggle" type="button">Остановить</button>
+
+  <script>
+    const POLL_INTERVAL = 3000;
+    let count = 0;
+    let running = true;
+    let controller = null;
+    let timer = null;
+    let pollId = 0;
+
+    const statusEl = document.querySelector('#status');
+    const eventsEl = document.querySelector('#events');
+    const counterEl = document.querySelector('#counter');
+    const toggleEl = document.querySelector('#toggle');
+
+    async function poll() {
+      if (!running) return;
+
+      const id = ++pollId;
+      controller = new AbortController();
+
+      try {
+        const response = await fetch('events.php', {
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const data = await response.json();
+        eventsEl.replaceChildren(
+          ...data.events.map(value => {
+            const li = document.createElement('li');
+            li.textContent = value;
+            return li;
+          })
+        );
+        statusEl.textContent = 'Обновлено: ' + new Date().toLocaleTimeString();
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          statusEl.textContent = error.message;
+        }
+      } finally {
+        counterEl.textContent = ++count;
+        if (running && id === pollId) {
+          timer = setTimeout(poll, POLL_INTERVAL);
+        }
+      }
+    }
+
+    toggleEl.addEventListener('click', () => {
+      running = !running;
+
+      if (running) {
+        toggleEl.textContent = 'Остановить';
+        poll();
+      } else {
+        toggleEl.textContent = 'Продолжить';
+        pollId++;
+        clearTimeout(timer);
+        if (controller) controller.abort();
+        statusEl.textContent = 'Опрос остановлен';
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      running = false;
+      pollId++;
+      clearTimeout(timer);
+      if (controller) controller.abort();
+    });
+
+    poll();
+  </script>
+</body>
+</html>
