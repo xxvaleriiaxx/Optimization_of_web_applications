@@ -17,6 +17,7 @@
 ## Лабораторные
 
 - [Лабораторная №1 — Проведение общего аудита сайта: SEO, юзабилити, тексты](labs/lab1.pdf)
+- [Лабораторная №2 — Техническая оптимизация, дополнительные настройки](labs/lab2.pdf)
 
 ## Практические
 
@@ -25,6 +26,12 @@
 - [Практическая №4 — Мобильная оптимизация и адаптивность](practices/practice4.pdf)
 - [Практическая №5 — Сниппеты, SEO-теги и семантическая разметка](practices/practice5.pdf)
 - [Практическая №6 — Реализация Short Polling](practices/practice6.pdf)
+- [Практическая №7 — Реализация Long Polling](practices/practice7.pdf)
+- [Практическая №8 — Реализация Server-Sent Events (SSE)](practices/practice8.pdf)
+- [Практическая №9 — Реализация WebSocket](practices/practice9.pdf)
+- [Практическая №12 — Настройка 301-редиректов, канонических URL и ЧПУ в Open Server Panel на HTTP-сайте](practices/practice12.pdf)
+- [Практическая №15 — SEO-аудит и валидация своего сайта](practices/practice15.pdf)
+- [Практическая №19 — Индексы и оптимизация запросов (EXPLAIN)](practices/practice19.pdf)
 
 Практическая №2 пока не добавлена.
 

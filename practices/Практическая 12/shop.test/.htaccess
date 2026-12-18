@@ -1,0 +1,22 @@
+RewriteEngine On
+
+# 1. Старые адреса -> красивые URL (301)
+RewriteRule ^old-phone\.html$ /catalog/electronics/smartphone-x [R=301,L]
+RewriteRule ^old-laptop\.html$ /catalog/electronics/laptop-pro [R=301,L]
+RewriteRule ^old-smartphone-promo\.html$ /catalog/electronics/smartphone-x [R=301,L]
+RewriteRule ^shop-item-1\.html$ /catalog/electronics/smartphone-x [R=301,L]
+RewriteRule ^mobile-x\.html$ /catalog/electronics/smartphone-x [R=301,L]
+RewriteRule ^phones/smartphone-x-old/?$ /catalog/electronics/smartphone-x [R=301,L]
+
+# 2. Прямые запросы к техническим HTML-файлам -> ЧПУ (301)
+RewriteCond %{THE_REQUEST} \s/+product-smartphone\.html(?:[\s?]) [NC]
+RewriteRule ^product-smartphone\.html$ /catalog/electronics/smartphone-x [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+product-laptop\.html(?:[\s?]) [NC]
+RewriteRule ^product-laptop\.html$ /catalog/electronics/laptop-pro [R=301,L]
+
+# 3. Убираем слеш в конце карточек (301)
+RewriteRule ^catalog/electronics/(smartphone-x|laptop-pro)/$ /catalog/electronics/$1 [R=301,L]
+
+# 4. Красивые URL -> физические HTML-файлы (внутренняя перезапись, без 301)
+RewriteRule ^catalog/electronics/smartphone-x$ product-smartphone.html [L]
+RewriteRule ^catalog/electronics/laptop-pro$ product-laptop.html [L]

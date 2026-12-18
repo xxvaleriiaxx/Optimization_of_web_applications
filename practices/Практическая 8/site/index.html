@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поток SSE</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; color: #1d2733; }
+  .wrap { max-width: 760px; margin: 32px auto; background: #fff; border: 1px solid #d7dde5; border-radius: 8px; padding: 24px 28px; }
+  h1 { margin: 0 0 12px; font-size: 26px; }
+  .bar { display: flex; gap: 18px; flex-wrap: wrap; margin: 14px 0 18px; font-size: 15px; color: #4b5866; }
+  .bar b { color: #1d2733; }
+  #status { font-weight: 600; }
+  .ok { color: #1c7c3c; } .warn { color: #b45f06; } .done { color: #1f4e9c; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 10px 12px; border: 1px solid #d7dde5; border-radius: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
+  li.warning { background: #fff7e8; border-color: #f0c36d; }
+  li.notice { background: #f3f9f4; border-color: #a9d5b4; }
+  .num { color: #6c7a89; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Поток SSE</h1>
+  <div class="bar">
+    <span>Статус: <span id="status" class="warn">Подключение...</span></span>
+    <span>Событий: <b id="events">0</b></span>
+    <span>Предупреждений: <b id="warnings">0</b></span>
+    <span>Время: <b id="time">0,0 с</b></span>
+  </div>
+  <ul id="log"></ul>
+</div>
+<script>
+const source = new EventSource('stream.php');
+const start = performance.now();
+let events = 0, warnings = 0, finished = false;
+const statusEl = document.querySelector('#status');
+
+function setStatus(text, cls) {
+  statusEl.textContent = text;
+  statusEl.className = cls;
+}
+function addItem(type, data) {
+  if (finished) return;
+  const li = document.createElement('li');
+  li.className = type;
+  const text = document.createElement('span');
+  text.textContent = data.text;
+  const num = document.createElement('span');
+  num.className = 'num';
+  num.textContent = 'id ' + data.n + ' · ' + ((performance.now() - start) / 1000).toFixed(1) + ' с';
+  li.append(text, num);
+  document.querySelector('#log').append(li);
+  events++;
+  if (type === 'warning') warnings++;
+  document.querySelector('#events').textContent = events;
+  document.querySelector('#warnings').textContent = warnings;
+  if (data.n >= 10) {
+    finished = true;
+    source.close();
+    setStatus('Поток завершён', 'done');
+  }
+}
+source.onopen = () => { if (!finished) setStatus('Подключено', 'ok'); };
+source.addEventListener('notice', e => addItem('notice', JSON.parse(e.data)));
+source.addEventListener('warning', e => addItem('warning', JSON.parse(e.data)));
+source.onerror = () => { if (!finished) setStatus('Переподключение...', 'warn'); };
+setInterval(() => {
+  document.querySelector('#time').textContent = ((performance.now() - start) / 1000).toFixed(1).replace('.', ',') + ' с';
+}, 200);
+</script>
+</body>
+</html>

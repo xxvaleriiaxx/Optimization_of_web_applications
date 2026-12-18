@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSocket-чат</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f7; color: #1c2430; }
+  .chat { max-width: 760px; margin: 28px auto; background: #fff; border: 1px solid #d5dce5; border-radius: 10px; padding: 22px 26px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: #5d6b7a; font-size: 14px; margin-bottom: 14px; }
+  .status { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .ok { background: #e4f4e8; color: #1b6e37; }
+  .off { background: #fde8e8; color: #a12626; }
+  .wait { background: #fff4dc; color: #8a5a00; }
+  #log { list-style: none; margin: 0 0 16px; padding: 0; min-height: 180px; }
+  #log li { padding: 8px 10px; border: 1px solid #dce3eb; border-radius: 6px; margin-bottom: 7px; font-size: 15px; }
+  #log li.system { background: #f6f8fb; color: #607080; font-size: 13px; border-style: dashed; }
+  .meta { color: #778596; font-size: 12px; margin-left: 8px; }
+  .row { display: flex; gap: 10px; }
+  input { flex: 1; padding: 10px 12px; border: 1px solid #c9d2dd; border-radius: 6px; font-size: 15px; }
+  button { padding: 10px 18px; border: 0; border-radius: 6px; background: #2f6fd0; color: #fff; font-size: 15px; cursor: pointer; }
+  button:disabled { background: #a9b6c7; cursor: default; }
+</style>
+</head>
+<body>
+<div class="chat">
+  <h1>WebSocket-чат</h1>
+  <div class="sub">Вы вошли как <b id="me">Гость</b>. Откройте страницу во второй вкладке с другим именем: index.html?user=Имя</div>
+  <div id="status" class="status wait">Подключение...</div>
+  <ul id="log"></ul>
+  <div class="row">
+    <input id="msg" placeholder="Сообщение" autocomplete="off">
+    <button id="send" disabled>Отправить</button>
+  </div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+const user = (params.get('user') || 'Гость').slice(0, 30);
+document.querySelector('#me').textContent = user;
+
+const statusEl = document.querySelector('#status');
+const logEl = document.querySelector('#log');
+const sendBtn = document.querySelector('#send');
+const inputEl = document.querySelector('#msg');
+let ws = null;
+let retryTimer = null;
+let manualClose = false;
+
+function setStatus(text, cls) {
+  statusEl.textContent = text;
+  statusEl.className = 'status ' + cls;
+}
+function addLine(text, cls, meta) {
+  const li = document.createElement('li');
+  if (cls) li.className = cls;
+  li.textContent = text;
+  if (meta) {
+    const span = document.createElement('span');
+    span.className = 'meta';
+    span.textContent = meta;
+    li.append(span);
+  }
+  logEl.append(li);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function connect() {
+  clearTimeout(retryTimer);
+  setStatus('Подключение...', 'wait');
+  sendBtn.disabled = true;
+  ws = new WebSocket('ws://127.0.0.1:8080');
+  ws.onopen = () => {
+    setStatus('Подключено', 'ok');
+    sendBtn.disabled = false;
+  };
+  ws.onmessage = (event) => {
+    let data;
+    try { data = JSON.parse(event.data); } catch (e) { return; }
+    if (data.type === 'message') {
+      addLine(data.user + ': ' + data.text, '', data.time + (data.online ? ' · онлайн: ' + data.online : ''));
+      sendBtn.disabled = false;
+    } else {
+      addLine(data.text + (typeof data.online === 'number' ? ' (онлайн: ' + data.online + ')' : ''), 'system');
+    }
+  };
+  ws.onclose = () => {
+    sendBtn.disabled = true;
+    if (!manualClose) {
+      setStatus('Отключено. Переподключение через 3 с...', 'off');
+      retryTimer = setTimeout(connect, 3000);
+    }
+  };
+  ws.onerror = () => {
+    setStatus('Ошибка соединения', 'off');
+  };
+}
+function sendMessage() {
+  const text = inputEl.value.trim();
+  if (!text || !ws || ws.readyState !== WebSocket.OPEN) return;
+  ws.send(JSON.stringify({ type: 'message', user: user, text: text }));
+  inputEl.value = '';
+  inputEl.focus();
+}
+sendBtn.addEventListener('click', sendMessage);
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendMessage();
+});
+window.addEventListener('beforeunload', () => { manualClose = true; if (ws) ws.close(); });
+connect();
+</script>
+</body>
+</html>

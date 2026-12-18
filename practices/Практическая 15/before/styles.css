@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #fff; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #1f4e79; color: #fff; }
+.top a { color: #dbe8f5; margin-left: 18px; text-decoration: none; }
+.hero, .cards, .about, .form-block { max-width: 900px; margin: 0 auto; padding: 24px; }
+.hero img, .about img { width: 100%; height: auto; display: block; margin-top: 16px; }
+.cards { display: flex; gap: 16px; flex-wrap: wrap; }
+.card { flex: 1 1 260px; border: 1px solid #d5dce5; border-radius: 8px; padding: 16px; }
+.card a { color: #2f6fd0; }
+.note { padding: 12px; background: #f2f4f7; color: #b0b7c0; }
+.about p { color: #b0b7c0; }
+.form-block form { display: flex; gap: 10px; flex-wrap: wrap; }
+.form-block input { padding: 10px; border: 1px solid #c9d2dd; border-radius: 6px; }
+.form-block button { padding: 10px 18px; background: #2f6fd0; color: #fff; border: 0; border-radius: 6px; }
+.bottom { text-align: center; padding: 20px; color: #8a96a3; }

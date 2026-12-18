@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог учебных проектов - учебный сайт</title>
+<meta name="description" content="Каталог учебных проектов по веб-разработке: примеры лендингов, интернет-магазинов и сервисов.">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="logo">Учебные проекты</div>
+  <nav aria-label="Основная навигация">
+    <a href="#catalog">Каталог</a>
+    <a href="#about">О курсе</a>
+    <a href="#form">Записаться</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Каталог учебных проектов</h1>
+    <p>Здесь собраны примеры студенческих работ по веб-разработке: лендинги, интернет-магазины и сервисы.</p>
+    <img src="assets/hero.webp" alt="Пример оформления учебного проекта" width="1200" height="667" fetchpriority="high">
+  </section>
+  <section id="catalog" class="cards" aria-labelledby="catalog-title">
+    <h2 id="catalog-title" class="section-title">Проекты каталога</h2>
+    <article class="card" id="card-shop">
+      <h3>Интернет-магазин книг</h3>
+      <p>Каталог, корзина и оформление заказа на PHP и MySQL.</p>
+      <a href="#form">Обсудить проект</a>
+    </article>
+    <article class="card" id="card-booking">
+      <h3>Сервис бронирования</h3>
+      <p>Выбор даты, расчёт стоимости и отправка заявки.</p>
+      <a href="#form">Обсудить проект</a>
+    </article>
+    <p class="note">Все проекты выполнены во время учебной практики.</p>
+  </section>
+  <section id="about" class="about">
+    <h2>О курсе</h2>
+    <p>Курс знакомит с HTML, CSS, JavaScript, PHP и основами поисковой оптимизации. Студенты учатся проверять вёрстку, доступность и скорость загрузки страниц.</p>
+    <p>В конце обучения каждый студент защищает собственный проект и проходит аудит его технических характеристик.</p>
+    <img src="assets/below.webp" alt="Схема работы над учебным проектом" width="1000" height="563" loading="lazy" decoding="async">
+  </section>
+  <section id="form" class="form-block">
+    <h2>Записаться на консультацию</h2>
+    <form>
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Имя">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="Email">
+      <button type="submit">Отправить</button>
+    </form>
+  </section>
+</main>
+<footer class="bottom">
+  <p>Учебный проект, 2026</p>
+</footer>
+</body>
+</html>
