@@ -4,16 +4,6 @@
 
 Гурина Валерия Алексеевна, группа 4ИСИП-923.
 
-## Конспекты лекций
-
-Подробные конспекты по темам курса собраны в папке [notes](notes/README.md): там есть [полное оглавление и карта курса](notes/README.md).
-
-| Блок | Темы |
-|---|---|
-| **Основы веб-разработки** | [1.1 Основы разработки web-приложения](notes/01.1-osnovy-web-razrabotki.md) · [1.2 Виды сайтов](notes/01.2-vidy-saytov.md) · [1.3 Введение в продвижение сайтов](notes/01.3-vvedenie-v-prodvizhenie.md) · [1.4 Виды анализов: SWOT](notes/01.4-vidy-analizov.md) · [9 Архитектура и шаблоны проекта](notes/09-arhitektura-i-shablony-proekta.md) |
-| **Техническая оптимизация** | [3 Серверная часть](notes/03-optimizatsiya-servernoy-chasti.md) · [5 HTTP и JSON](notes/05-http-i-json.md) · [7–8 Ускорение загрузки сайтов](notes/07-08-uskorenie-zagruzki-saytov.md) · [10 ЧПУ, robots.txt и sitemap](notes/10-chpu-robots-sitemap.md) · [11–12 Технические ошибки](notes/11-12-tehnicheskie-oshibki.md) · [13 Оптимизация изображений](notes/13-optimizatsiya-izobrazheniy.md) · [14 Адаптивные макеты](notes/14-adaptivnye-makety.md) · [16 Асинхронный веб: Short / Long Polling, SSE, WebSocket](notes/16-asinhronnyy-veb.md) · [17 Nginx vs Apache](notes/17-nginx-vs-apache.md) · [18 Редиректы](notes/18-vidy-redirektov.md) · [19 HTTPS и SSL/TLS](notes/19-https.md) · [30 Оптимизация БД](notes/30-optimizatsiya-bd.md) · [31.2 Оптимизация документов](notes/31.2-optimizatsiya-dokumentov.md) |
-| **SEO и продвижение** | [2 SEO — что это такое](notes/02-seo-chto-eto-takoe.md) · [4 Юзабилити-аудит](notes/04-yuzabiliti-audit.md) · [15 Релевантность страниц](notes/15-relevantnost-stranits.md) · [20 Конвертация трафика и CJM](notes/20-konvertatsiya-trafika.md) · [21 Запрещённые технологии продвижения](notes/21-zapreshchennye-tehnologii.md) · [22 Факторы ранжирования](notes/22-seo-faktory-ranzhirovaniya.md) · [23 Санкции и фильтры](notes/23-sanktsii-i-filtry.md) · [24.1 Внешняя оптимизация](notes/24.1-vneshnyaya-optimizatsiya.md) · [24.2 Анкоры](notes/24.2-ankory.md) · [26.1 Авторитет в SEO](notes/26.1-avtoritet-v-seo.md) · [27 Выбор подрядчика](notes/27-vybor-podryadchika.md) · [28 Семантическое ядро](notes/28-semanticheskoe-yadro.md) |
-
 ## Лабораторные
 
 - [Лабораторная №1 — Проведение общего аудита сайта: SEO, юзабилити, тексты](labs/lab1.pdf)
@@ -48,7 +38,3 @@
 | 5 | Мобильный маркетинг: разработка мобильной стратегии, адаптация сайта под мобильные устройства и улучшение мобильного пользовательского опыта | [PDF](practices/UP/pr5-mobilnyy-marketing.pdf) |
 | 6 | Email-маркетинг: разработка и тестирование стратегий электронной коммуникации с клиентами | [PDF](practices/UP/pr6-email-marketing.pdf) |
 | — | **Полный отчёт по всем темам** | [PDF](practices/UP/%D0%A3%D0%9F09-02%20%D0%BE%D1%82%D1%87%D1%91%D1%82.pdf) |
-
-## Домашние задания
-
-Файлов пока нет.
