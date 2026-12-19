@@ -1,0 +1,21 @@
+﻿source_url,target_url,anchor_text,anchor_type,purpose,comment
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/,КодСтарт - онлайн-школа курсов IT,брендовый,Переход на главную из подвала,Заменила общий анкор «Главная»
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/courses.html,Каталог курсов IT,описательный,Переход к списку программ,В подвале и в тексте главной
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/teachers.html,преподаватели курсов IT,описательный,Знакомство с педагогами,Новая контекстная ссылка в тексте главной
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/reviews.html,отзывы студентов о курсах,описательный,Социальное доказательство,Новая ссылка в тексте главной
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/faq.html,частые вопросы о курсах IT,описательный,Ответы на вопросы перед записью,Новая ссылка в тексте главной
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/news.html,новости и анонсы школы,описательный,Анонсы новых потоков,Ссылка в тексте главной и подвале
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/contacts.html,Записаться на курс,нейтральный,Целевое действие,Кнопка CTA на главной
+https://xxvaleriiaxx.github.io/,https://xxvaleriiaxx.github.io/contacts.html,Контакты и запись на курсы,описательный,Контакты и форма записи,В подвале
+https://xxvaleriiaxx.github.io/about.html,https://xxvaleriiaxx.github.io/course-web.html,курс веб-разработки для начинающих,описательный,Переход к программе курса,Новая ссылка в тексте о школе
+https://xxvaleriiaxx.github.io/about.html,https://xxvaleriiaxx.github.io/course-python.html,курс Python с нуля,описательный,Переход к программе курса,Новая ссылка в тексте о школе
+https://xxvaleriiaxx.github.io/about.html,https://xxvaleriiaxx.github.io/course-qa.html,курс тестирования ПО,описательный,Переход к программе курса,Новая ссылка в тексте о школе
+https://xxvaleriiaxx.github.io/about.html,https://xxvaleriiaxx.github.io/teachers.html,преподаватели курсов IT,описательный,Переход к составу преподавателей,Ссылка в тексте о школе
+https://xxvaleriiaxx.github.io/about.html,https://xxvaleriiaxx.github.io/reviews.html,отзывы студентов о курсах,описательный,Социальное доказательство,Новая ссылка в тексте о школе
+https://xxvaleriiaxx.github.io/courses.html,https://xxvaleriiaxx.github.io/teachers.html,преподаватели курсов IT,описательный,Выбор преподавателя,Ссылка в тексте каталога
+https://xxvaleriiaxx.github.io/courses.html,https://xxvaleriiaxx.github.io/reviews.html,отзывы студентов о курсах,описательный,Социальное доказательство,Ссылка в тексте каталога
+https://xxvaleriiaxx.github.io/courses.html,https://xxvaleriiaxx.github.io/faq.html,частые вопросы о курсах IT,описательный,Ответы перед записью,Новая ссылка в тексте каталога
+https://xxvaleriiaxx.github.io/course-web.html,https://xxvaleriiaxx.github.io/contacts.html,Записаться на курс веб-разработки,описательный,Целевое действие,Заменила общий CTA «Записаться на курс»
+https://xxvaleriiaxx.github.io/course-python.html,https://xxvaleriiaxx.github.io/contacts.html,Записаться на курс Python,описательный,Целевое действие,Заменила общий CTA
+https://xxvaleriiaxx.github.io/course-qa.html,https://xxvaleriiaxx.github.io/contacts.html,Записаться на курс тестирования ПО,описательный,Целевое действие,Заменила общий CTA
+https://xxvaleriiaxx.github.io/contacts.html,https://xxvaleriiaxx.github.io/courses.html,каталог курсов IT,описательный,Возврат к выбору программы,Новая ссылка в тексте контактов
