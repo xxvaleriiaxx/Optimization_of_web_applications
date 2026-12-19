@@ -1,0 +1,14 @@
+RewriteEngine On
+RewriteBase /
+# Если запрошен реальный файл или каталог - отдаём как есть
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+# Админка: добавление товара
+RewriteRule ^admin/add-product/?$ admin_add_product.php [L,QSA]
+# Главная страница каталога
+RewriteRule ^catalog/?$ index.php [L,QSA]
+# Категория: /catalog/electronics
+RewriteRule ^catalog/([a-z0-9-]+)/?$ category.php?slug=$1 [L,QSA]
+# Товар: /catalog/electronics/smartphone-x
+RewriteRule ^catalog/([a-z0-9-]+)/([a-z0-9-]+)/?$ product.php?category_slug=$1&product_slug=$2 [L,QSA]

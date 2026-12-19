@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /search/
+Disallow: /*?sort=
+Disallow: /*?utm_
+
+Sitemap: https://online-teatr.example/sitemap.xml

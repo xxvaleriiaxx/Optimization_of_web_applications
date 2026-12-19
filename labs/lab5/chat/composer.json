@@ -1,0 +1,10 @@
+{
+    "name": "lab5/chat",
+    "description": "WebSocket chat on Ratchet for Nginx lab",
+    "require": {
+        "cboden/ratchet": "^0.4"
+    },
+    "config": {
+        "platform-check": false
+    }
+}
